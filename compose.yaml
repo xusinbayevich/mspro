@@ -1,0 +1,19 @@
+﻿services:
+  db:
+    image: postgres:17-alpine
+    container_name: mspro-db
+    restart: unless-stopped
+    environment:
+      POSTGRES_DB: mspro
+      POSTGRES_USER: mspro
+      POSTGRES_PASSWORD: ${POSTGRES_PASSWORD:?POSTGRES_PASSWORD .env da kerak}
+    ports:
+      - "127.0.0.1:5435:5432"
+    volumes:
+      - mspro-postgres-data:/var/lib/postgresql/data
+    healthcheck:
+      test: ["CMD-SHELL", "pg_isready -U mspro -d mspro"]
+      interval: 5s
+      retries: 10
+volumes:
+  mspro-postgres-data:
