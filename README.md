@@ -19,8 +19,11 @@ school.ziyoline.uz dan faqat kerakli mantiq ko'chirilgan (UI yo'q, frontend yang
 
 ```
 npm install
-npm test     # mantiq testlari
-npm run lint # tsc --noEmit
+docker compose up -d   # PostgreSQL: 127.0.0.1:5435 (mspro-db)
+npm run migrate        # sxema
+npm run dev            # sahifa http://localhost:3100, API http://127.0.0.1:3101
+npm test               # mantiq testlari
+npm run lint           # tsc --noEmit
 ```
 
 Sirlar (`ANTHROPIC_API_KEY`, `TELEGRAM_BOT_TOKEN`, `DATABASE_URL`, ...) faqat `.env` da; namunasi `.env.example`.
