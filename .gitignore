@@ -1,0 +1,41 @@
+node_modules/
+build/
+dist/
+dist-server/
+coverage/
+.DS_Store
+*.log
+.env*
+!.env.example
+!deploy/.env.server.example
+.vercel
+*.local
+*.zip
+test-sinov-platformasi.zip/
+
+# Prod bazasi nusxalari — o‘quvchilar ma’lumoti, repoga tushmasin.
+backups/
+# Ildizdagi prod zaxiralari (v1_backup.sql, latest_backup.sql) — o‘quvchilar ma’lumoti.
+*_backup.sql
+
+# Lokal vositalar: bilim grafi, Claude sozlamalari va brauzer sinovlari
+# (sinovlarda sinov hisoblari paroli bor). Git'ga ham, qidiruvga ham kirmaydi.
+graphify-out/
+.claude/
+tests/brauzer/
+
+# Lokal audit dalillari va tayyor hisobotlar build manbasi emas.
+/audit/
+# Lokal sinov profillari va boshlang‘ich kod nusxalari build tomonidan skanerlanmasin.
+/.tmp/
+/.playwright-cli/
+/output/playwright/
+
+# Agentlarning vaqtinchalik fayllari va lokal chiqishlar (2026-11-04).
+/tmp/
+/output/
+/.codex-remote-attachments/
+/.ecc/
+/.impeccable/
+
+env.txt
